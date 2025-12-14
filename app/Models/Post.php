@@ -13,7 +13,7 @@ class Post extends Model
     /** @use HasFactory<\Database\Factories\PostFactory> */
     use HasFactory;
 
-    protected $fillable = ["message"];
+    protected $fillable = ["user_id", "message"];
 
 
     public function user(): BelongsTo
@@ -21,9 +21,9 @@ class Post extends Model
         return $this->belongsTo(User::class, "user_id", "id");
     }
 
-    public function images(): HasMany
+    public function medias(): HasMany
     {
-        return $this->hasMany(Image::class, "post_id", "id");
+        return $this->hasMany(Media::class, "post_id", "id");
     }
 
     public function interactions(): HasMany
@@ -31,8 +31,8 @@ class Post extends Model
         return $this->hasMany(PostInteraction::class, "post_id", "id");
     }
 
-    public function categories(): BelongsToMany
+    public function categories(): HasMany
     {
-        return $this->belongsToMany(Category::class, "post_categories", "post_id", "category_id");
+        return $this->hasMany(PostCategories::class, "post_id", "id");
     }
 }
