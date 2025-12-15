@@ -23,10 +23,10 @@ class PostRequest extends FormRequest
     {
         return [
             "message" => ["sometimes", "string", "min:3", "max:255"],
-            "categories" => ["required", "array"],
+            "categories" => ["sometimes", "array"],
             "categories.*" => ["string"],
-            "media" => ["sometimes", "array"],
-            "media.*" => ["file", "max:10240"] // 10 MB
+            'media' => ["sometimes", "array"],
+            "media.*" => [ "file", "mimes:jpg,png,jpeg,gif", "max:10240"] // 10 MB
         ];
     }
 }

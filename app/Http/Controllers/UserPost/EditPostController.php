@@ -4,20 +4,31 @@ namespace App\Http\Controllers\UserPost;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PostRequest;
-use Illuminate\Http\Response;
+use App\Services\PostService;
 
 class EditPostController extends Controller
 {
-    public function update(PostRequest $request, $id): Response
+    public function __construct(protected PostService $postService)
     {
-        $request->validated();
+    }
 
-        $post = $request->user()->posts()->with(["medias", "interactions", "categories"])->where("id", $id)
-            ->firstOrFail();
-        if (!empty($request->message)) {
-            $post = $request->message;
+    public function update(PostRequest $request, $id) //  : Response
+    {
+        try {
+            if (empty($request->validated())) {
+                throw new \Exception("All the Fields are Empty");
+            }
+
+            $post = $request->user()->posts()->with(["medias", "interactions", "categories"])->where("id", $id)
+                ->firstOrFail();
+
+            $this->postService->editPost($request, $post);
+
+            return response()->noContent();
+        } catch (\Exception $exception) {
+            return response()->json([
+                "error" => $exception->getMessage()
+            ], 400);
         }
-
-        return response()->noContent();
     }
 }

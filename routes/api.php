@@ -11,5 +11,6 @@ require __DIR__ . "/auth.php";
 Route::middleware(["auth:sanctum"])->group(function(): void {
     Route::apiResource("/posts", GetPostController::class)->only(['index', 'show']);
     Route::apiResource("/posts", CreatePostController::class)->only("store");
+    Route::apiResource("/posts", EditPostController::class)->only("update");
     Route::apiResource("/posts", DeletePostController::class)->only("destroy");
 });
