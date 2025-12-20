@@ -19,7 +19,8 @@ class PostResource extends JsonResource
             "message" => $this->message,
             "medias" => MediaResource::collection($this->whenLoaded("medias")),
             "interactions" => InteractionResource::collection($this->whenLoaded("interactions")),
-            "categories" => CategoryResource::collection($this->whenLoaded("categories"))
+            "categories" => CategoryResource::collection($this->whenLoaded("categories")),
+            "created_at" => $this->created_at->format('Y M d')
         ];
     }
 }

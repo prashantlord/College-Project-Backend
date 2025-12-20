@@ -17,7 +17,7 @@ class GetFeedController extends Controller
         $query = Post::query();
 
 
-        if ($request->filled('category')) {
+        if ($request->filled('category') && $request->category !== "") {
             $query->byCategory($request->validated()['category']);
         }
 

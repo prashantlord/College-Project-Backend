@@ -45,19 +45,26 @@ class Post extends Model
         return $query->where('user_id', $user_id);
     }
 
-    public function scopeForPost($query, $post_id)
+    public function scopeForPost($query, int $post_id)
     {
         return $query->where("id", $post_id);
     }
 
-    public function scopeForAllPost($query, $user)
+    public function scopeForUserPost($query, int $user_id, int $post_id)
+    {
+//        $posts = $request->user()->posts()->with(["medias", "interactions", "categories"])->where("id", $id)
+//            ->firstOrFail()->delete();
+        return $query->forPost($post_id)->withRelations()->forUser($user_id);
+    }
+
+    public function scopeForAllPost($query, User $user)
     {
         return $query->forUser($user->id)->withRelations()->latest('created_at');
     }
 
-    public function scopeForSinglePost($query, $user, $post_id)
+    public function scopeForSinglePost($query, $post_id)
     {
-        return $this->forUser($user->id)->withRelations()->forPost($post_id);
+        return $query->withRelations()->forPost($post_id);
     }
 
     public function scopePublicFeed($query)

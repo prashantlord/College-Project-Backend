@@ -25,9 +25,9 @@ class PostRequest extends FormRequest
             "message" => ["sometimes", "string", "min:3", "max:255"],
             "categories" => ["sometimes", "array"],
             "categories.*" => ["string"],
-            "category" => ["sometimes", "string"],
+            "category" => ["sometimes"],
             'medias' => ["sometimes", "array"],
-            "medias.*" => ["file", "mimes:jpg,png,jpeg,gif", "max:10240"] // 10 MB
+            "medias.*" => ["file", "mimes:jpg,png,jpeg,gif,mp4,webm", "max:10240"] // 10 MB
         ];
     }
 }

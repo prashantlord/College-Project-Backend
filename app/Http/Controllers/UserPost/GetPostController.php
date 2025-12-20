@@ -5,6 +5,7 @@ namespace App\Http\Controllers\UserPost;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\PostResource;
 use App\Models\Post;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
@@ -20,9 +21,9 @@ class GetPostController extends Controller
 
     public function show(Request $request, $id)
     {
-//        $post = $request->user()->posts()->with(["medias", "interactions", "categories"])->where("id", $id)
-//            ->first();
-        $post = Post::forSinglePost($request->user(), $id)->first();
+//        $post = $request->user()->posts()->with(["medias", "interactions", "categories"])->where("id", $id)->first();
+
+        $post = Post::forSinglePost($id)->first();
         return new PostResource($post);
     }
 }
