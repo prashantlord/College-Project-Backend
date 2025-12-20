@@ -4,6 +4,7 @@ namespace App\Http\Controllers\UserPost;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PostRequest;
+use App\Models\Post;
 use App\Services\PostService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -21,7 +22,14 @@ class CreatePostController extends Controller
 
         DB::beginTransaction();
         try {
-            $this->postService->createPost($request);
+            $new_post = Post::create([
+                "user_id" => $request->user()->id,
+                "message" => $request->message
+            ]);
+
+            $this->postService->handleMediaUpload($request, $new_post->id);
+            $this->postService->attachCategories($request->validated()['categories'], $new_post->id);
+
             DB::commit();
             return \response()->noContent();
         } catch (\Exception $exception) {

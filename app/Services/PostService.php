@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\Media;
-use App\Models\Post;
 use App\Models\PostCategories;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -14,45 +13,33 @@ class PostService
      * Create a new class instance.
      */
 
-    public function handleMediaUpload(Request $request, int $id): void
+    public function handleMediaUpload(Request $request, int $post_id): void
     {
-        if (!empty($request->hasFile('media'))) {
-            foreach ($request->file('media') as $media) {
+        if (!empty($request->hasFile('medias'))) {
+            foreach ($request->file('medias') as $media) {
                 $path = Storage::disk("public")->put("/posts", $media);
                 Media::create([
-                    "post_id" => $id,
+                    "post_id" => $post_id,
                     "media_path" => $path
                 ]);
             }
         }
     }
 
-    public function attachCategories(array $categories, $id): void
+    public function attachCategories(array $categories, int $post_id): void
     {
         foreach ($categories as $category) {
             $new_post_category = PostCategories::create(
                 [
-                    "post_id" => $id,
+                    "post_id" => $post_id,
                     "category" => $category
                 ]
             );
         }
     }
 
-    public function createPost(Request $request): void
+    public function deletePost($post): void
     {
-        $new_post = Post::create([
-            "user_id" => $request->user()->id,
-            "message" => $request->message
-        ]);
-
-        $this->handleMediaUpload($request, $new_post->id);
-        $this->attachCategories($request->categories, $new_post->id);
+        $post->delete();
     }
-
-    public function editPost(Request $request, $post)
-    {
-
-    }
-
 }

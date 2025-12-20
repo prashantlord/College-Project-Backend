@@ -19,8 +19,8 @@ class PostInteractionFactory extends Factory
     public function definition(): array
     {
         return [
-            "post_id" => Post::factory(1),
-            "user_id" => User::factory(1)
+            'user_id' => User::factory(),
+            'post_id' => Post::factory(),
         ];
     }
 }

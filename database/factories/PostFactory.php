@@ -18,8 +18,8 @@ class PostFactory extends Factory
     public function definition(): array
     {
         return [
-            "user_id" => User::factory(1),
-            "message" => $this->faker->sentence(6, 20),
+            'user_id' => User::factory(),
+            'message' => fake()->sentence(),
 
         ];
     }

@@ -21,15 +21,11 @@ class RegisterUserController extends Controller
     public function store(RegisterRequest $request): JsonResponse
     {
         try{
-            $request->validated();
             $user = User::create([
                 'name' => $request->name,
                 'email' => $request->email,
-                'password' => Hash::make($request->string('password')),
+                'password' => Hash::make($request->password),
             ]);
-
-            event(new Registered($user));
-            Auth::login($user);
 
             $token = $user->createToken("Bearer-Token")->plainTextToken;
             return \response()->json([

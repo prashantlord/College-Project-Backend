@@ -18,8 +18,8 @@ class MediaFactory extends Factory
     public function definition(): array
     {
         return [
-            "post_id" => Post::factory(1),
-            "image_path" => $this->faker->filePath()
+            "post_id" => Post::factory(),
+            "media_path" => $this->faker->filePath()
         ];
     }
 }
