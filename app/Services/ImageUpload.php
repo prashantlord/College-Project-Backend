@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Services;
+
+use Illuminate\Support\Facades\Storage;
+
+class ImageUpload
+{
+    /**
+     * Create a new class instance.
+     */
+    public static function upload($folder, $image): string
+    {
+        $path = Storage::disk('public')->putFile($folder, $image);
+
+        return config('app.url').'/storage/'.$path;
+    }
+}

@@ -1,18 +1,22 @@
 <?php
 
-use App\Http\Controllers\Auth\GetUserController;
-use App\Http\Controllers\Auth\LoginUserController;
-use App\Http\Controllers\Auth\RegisterUserController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix("auth")->group(function () {
-    Route::post('/register', [RegisterUserController::class, 'store']);
-    Route::post('/login', [LoginUserController::class, 'store']);
+Route::middleware('guest')->group(function () {
+    Route::get('register', [RegisteredUserController::class, 'create'])
+        ->name('register');
 
-    Route::middleware(["auth:sanctum"])->group(function () {
-        Route::get('/users', [GetUserController::class, 'index']);
-        Route::delete('/logout', [LoginUserController::class, 'destroy']);
-        Route::delete('/logout-all', [LoginUserController::class, 'destroyAll']);
-    });
+    Route::post('register', [RegisteredUserController::class, 'store']);
+
+    Route::get('login', [AuthenticatedSessionController::class, 'create'])
+        ->name('login');
+
+    Route::post('login', [AuthenticatedSessionController::class, 'store']);
 });
 
+Route::middleware('auth')->group(function () {
+    Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
+        ->name('logout');
+});

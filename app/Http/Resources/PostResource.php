@@ -15,12 +15,14 @@ class PostResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "id" => $this->id,
-            "message" => $this->message,
-            "medias" => MediaResource::collection($this->whenLoaded("medias")),
-            "interactions" => InteractionResource::collection($this->whenLoaded("interactions")),
-            "categories" => CategoryResource::collection($this->whenLoaded("categories")),
-            "created_at" => $this->created_at->format('Y M d')
+            'id' => $this->resource->id,
+            'user' => new UserResource($this->resource->user),
+            'message' => $this->resource->message,
+            'category' => $this->resource->category,
+            'post_image' => $this->resource->post_image,
+            'like_count' => $this->resource->like_count,
+            'liked_user' => UserPostResource::collection($this->resource->postInteractions),
+            'created_at' => $this->resource->created_at->format('Y M d'),
         ];
     }
 }

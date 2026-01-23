@@ -1,26 +1,23 @@
 <?php
 
-use App\Http\Controllers\Feed\EditFeedController;
-use App\Http\Controllers\Feed\GetFeedController;
-use App\Http\Controllers\UserPost\CreatePostController;
-use App\Http\Controllers\UserPost\DeletePostController;
-use App\Http\Controllers\UserPost\EditPostController;
-use App\Http\Controllers\UserPost\GetPostController;
+use App\Http\Controllers\Api\Auth\LoginUserController;
+use App\Http\Controllers\Api\Auth\RegisterUserController;
+use App\Http\Controllers\Api\PostController;
+use App\Http\Controllers\Api\PublicPostController;
+use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
-require __DIR__ . "/auth.php";
+Route::post('/register', [RegisterUserController::class, 'store']);
+Route::post('/login', action: [LoginUserController::class, 'store']);
 
-Route::middleware(["auth:sanctum"])->group(function (): void {
+Route::middleware('auth:sanctum')->group(function () {
+    Route::apiResource('/users', UserController::class)->except('store');
+    Route::delete('/logout', [LoginUserController::class, 'destroy']);
 
-    // Getting Data for a Specific User
-    Route::apiResource("/posts", GetPostController::class)->only(['index', 'show']);
-    Route::apiResource("/posts", CreatePostController::class)->only("store");
-    Route::apiResource("/posts", EditPostController::class)->only("update");
-    Route::apiResource("/posts", DeletePostController::class)->only("destroy");
+    Route::apiResource('/posts', PostController::class);
+    Route::put('/posts/interactions/{post}', [PostController::class, 'interaction']);
 
-    // Actual Public feed
-    Route::prefix("public")->group(function () {
-        Route::apiResource("/feeds", GetFeedController::class)->only("index");
-        Route::apiResource("/feeds", EditFeedController::class)->only("update");
+    Route::prefix('public')->group(function () {
+        Route::get('/posts', [PublicPostController::class, 'index']);
     });
 });

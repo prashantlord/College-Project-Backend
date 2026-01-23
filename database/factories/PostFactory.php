@@ -18,9 +18,18 @@ class PostFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => User::factory(),
-            'message' => fake()->sentence(),
-
+            'user_id' => $this->users(),
+            'message' => $this->faker->sentence(),
+            'category' => $this->faker->word(),
+            'post_image' => null,
         ];
+    }
+
+    public function users()
+    {
+        $user = User::factory()->create();
+        $user->assignRole('user');
+
+        return $user->id;
     }
 }

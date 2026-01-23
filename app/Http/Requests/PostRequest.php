@@ -22,12 +22,9 @@ class PostRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "message" => ["sometimes", "string", "min:3", "max:255"],
-            "categories" => ["sometimes", "array"],
-            "categories.*" => ["string"],
-            "category" => ["sometimes"],
-            'medias' => ["sometimes", "array"],
-            "medias.*" => ["file", "mimes:jpg,png,jpeg,gif,mp4,webm", "max:10240"] // 10 MB
+            'message' => ['sometimes', 'string'],
+            'category' => ['sometimes', 'string', 'max:255'],
+            'post_image' => ['sometimes', 'image', 'max:10240'],
         ];
     }
 }
