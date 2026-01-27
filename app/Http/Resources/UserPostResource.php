@@ -15,7 +15,7 @@ class UserPostResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "user_id" => $this->resource->user_id
+            'user_id' => $this->resource->user_id,
         ];
     }
 }

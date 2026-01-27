@@ -24,7 +24,7 @@ class PublicPostController extends Controller
                 })
                     ->orWhere('category', 'like', '%'.$searchTerm.'%');
             });
-        })->paginate(10);
+        })->orderBy('like_count', 'desc')->paginate(10);
 
         return PostResource::collection($posts);
     }
