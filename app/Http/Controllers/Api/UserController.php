@@ -44,19 +44,35 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(ImageRequest $request): UserResource
+    public function update(ImageRequest $request, int $user): UserResource
     {
-        if ($request->hasFile('profile_image')) {
-            $profileImagePath = ImageUpload::upload($request->file('profile_image'), 'profile_images');
-            $request->user()->profile_image_path = $profileImagePath;
-        }
-        if ($request->hasFile('banner_image')) {
-            $bannerImagePath = ImageUpload::upload($request->file('banner_image'), 'banner_images');
-            $request->user()->banner_image_path = $bannerImagePath;
-        }
-        $request->user()->save();
+        $auth_user = $request->user();
 
-        return new UserResource($request->user());
+        if ($user !== $auth_user->id) {
+            abort(403, 'Unauthorized');
+        }
+
+        if ($request->hasFile('profile_image')) {
+            if ($auth_user->profile_image_path) {
+                ImageUpload::delete($auth_user->profile_image_path);
+            }
+
+            $profileImagePath = ImageUpload::upload('profile_images', $request->file('profile_image'));
+            $auth_user->profile_image_path = $profileImagePath;
+        }
+
+        if ($request->hasFile('banner_image')) {
+            if ($auth_user->banner_image_path) {
+                ImageUpload::delete($auth_user->banner_image_path);
+            }
+
+            $bannerImagePath = ImageUpload::upload('banner_images', $request->file('banner_image'));
+            $auth_user->banner_image_path = $bannerImagePath;
+        }
+
+        $auth_user->save();
+
+        return new UserResource($auth_user);
     }
 
     /**
