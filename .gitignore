@@ -1,24 +1,38 @@
-*.log
-.DS_Store
+
+# Environment
 .env
-.env.backup
-.env.production
+.env.*
+!.env.example
+
+# IDEs
+.idea/
+.vscode/
+.zed/
+.fleet/
+.nova/
+
+# PHP
+/vendor/
 .phpactor.json
 .phpunit.result.cache
-/.fleet
-/.idea
-/.nova
 /.phpunit.cache
-/.vscode
-/.zed
-/auth.json
-/node_modules
+/storage/debugbar/
+
+# Nodes
+/node_modules/
+npm-debug.log
+yarn-error.log
+
+# Laravel
 /public/build
 /public/hot
 /public/storage
 /storage/*.key
 /storage/pail
-/vendor
+/bootstrap/ssr
+
+# Homestead
 Homestead.json
 Homestead.yaml
-Thumbs.db
+
+auth.json
