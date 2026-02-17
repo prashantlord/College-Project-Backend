@@ -7,6 +7,7 @@ use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -37,6 +38,13 @@ class AuthenticatedSessionController extends Controller
             ]);
         }
 
+        $admin = Auth::user();
+
+        Log::info('Admin Logged in', [
+            'id' => $admin->id,
+            'email' => $admin->email,
+        ]);
+
         $request->session()->regenerate();
 
         return redirect()->intended(route('dashboard', absolute: false));
@@ -47,11 +55,18 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        $admin = Auth::user();
+
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();
 
         $request->session()->regenerateToken();
+
+        Log::info('Admin Logged out', [
+            'id' => $admin->id,
+            'email' => $admin->email,
+        ]);
 
         return redirect('/');
     }

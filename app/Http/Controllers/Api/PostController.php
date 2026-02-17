@@ -29,7 +29,7 @@ class PostController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(PostRequest $request)
+    public function store(PostRequest $request): \App\Http\Resources\PostResource
     {
         $validated = $request->validated();
 
@@ -48,7 +48,7 @@ class PostController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(string $id): \App\Http\Resources\PostResource
     {
         $post = Post::query()->findOrFail($id);
 
@@ -58,7 +58,7 @@ class PostController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(PostRequest $request, string $id)
+    public function update(PostRequest $request, string $id): \App\Http\Resources\PostResource
     {
         $user = Auth::user();
 
@@ -106,7 +106,7 @@ class PostController extends Controller
         $post = Post::findOrFail($postId);
         $userId = $request->user()->id;
 
-        DB::transaction(function () use ($post, $userId) {
+        DB::transaction(function () use ($post, $userId): void {
             $deleted = $post->postInteractions()
                 ->where('user_id', $userId)
                 ->delete();

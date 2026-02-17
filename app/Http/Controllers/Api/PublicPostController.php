@@ -15,11 +15,11 @@ class PublicPostController extends Controller
      */
     public function index(Request $request): AnonymousResourceCollection
     {
-        $posts = Post::when($request->has('search'), function ($query) use ($request) {
+        $posts = Post::when($request->has('search'), function ($query) use ($request): void {
             $searchTerm = $request->input('search');
 
-            $query->where(function ($query) use ($searchTerm) {
-                $query->whereHas('user', function ($query) use ($searchTerm) {
+            $query->where(function ($query) use ($searchTerm): void {
+                $query->whereHas('user', function ($query) use ($searchTerm): void {
                     $query->where('name', 'like', '%'.$searchTerm.'%');
                 })
                     ->orWhere('category', 'like', '%'.$searchTerm.'%');

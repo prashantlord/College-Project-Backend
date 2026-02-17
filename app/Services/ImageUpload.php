@@ -13,17 +13,17 @@ class ImageUpload
     {
         $path = Storage::disk('public')->putFile($folder, $image);
 
-        return config('app.url') . '/storage/' . $path;
+        return config('app.url').'/storage/'.$path;
     }
 
     public static function delete(?string $filePath): bool
     {
-        if (!$filePath) {
+        if (! $filePath) {
             return false;
         }
 
         // Extract the path after '/storage/'
-        $path = str_replace(config('app.url') . '/storage/', '', $filePath);
+        $path = str_replace(config('app.url').'/storage/', '', $filePath);
 
         // Delete from storage
         if (Storage::disk('public')->exists($path)) {

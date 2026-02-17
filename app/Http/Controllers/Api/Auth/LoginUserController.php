@@ -18,6 +18,7 @@ class LoginUserController extends Controller
     {
         $request->authenticate();
         $user = $request->user();
+
         $token = $user->createToken('Bearer-Token')->plainTextToken;
 
         return response()->json([

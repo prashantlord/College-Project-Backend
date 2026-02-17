@@ -10,14 +10,14 @@ use Illuminate\Support\Facades\Route;
 Route::post('/register', [RegisterUserController::class, 'store']);
 Route::post('/login', action: [LoginUserController::class, 'store']);
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware('auth:sanctum')->group(function (): void {
     Route::apiResource('/users', UserController::class)->except('store');
     Route::delete('/logout', [LoginUserController::class, 'destroy']);
 
     Route::apiResource('/posts', PostController::class);
     Route::put('/posts/interactions/{post}', [PostController::class, 'interaction']);
 
-    Route::prefix('public')->group(function () {
+    Route::prefix('public')->group(function (): void {
         Route::get('/posts', [PublicPostController::class, 'index']);
     });
 });

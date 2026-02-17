@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Cms;
 
 use App\Http\Controllers\Controller;
+use App\Models\Post;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -10,52 +12,16 @@ class DashboardController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
+    public function index(Request $request): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
     {
-        $users = \App\Models\User::query()
-            ->role('user')
-            ->when($request->search_users, function ($query, $search) {
-                $query->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
-            })
-            ->latest()
-            ->paginate(10, ['*'], 'users_page');
+        $userCount = User::query()->role('user')->count();
+        $postCount = Post::query()->count();
 
-        $posts = \App\Models\Post::query()
+        $recentPosts = Post::query()->orderBy('created_at', 'desc')
             ->with('user')
-            ->when($request->search_posts, function ($query, $search) {
-                $query->whereHas('user', function ($q) use ($search) {
-                    $q->where('name', 'like', "%{$search}%");
-                });
-            })
-            ->latest()
-            ->paginate(10, ['*'], 'posts_page');
+            ->limit(5)
+            ->get();
 
-        return view('dashboard', [
-            'users' => $users,
-            'posts' => $posts,
-        ]);
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
-
-    public function destroyUser(\App\Models\User $user)
-    {
-        $user->delete();
-
-        return back()->with('success', 'User deleted successfully.');
-    }
-
-    public function destroyPost(\App\Models\Post $post)
-    {
-        $post->delete();
-
-        return back()->with('success', 'Post deleted successfully.');
+        return view('dashboard', compact('userCount', 'postCount', 'recentPosts'));
     }
 }
