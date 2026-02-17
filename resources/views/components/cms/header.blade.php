@@ -9,7 +9,7 @@
 
         <!-- CMS Logo/Title -->
     <div class="flex items-center">
-            <h1 class="text-xl md:text-2xl font-bold text-primary"></h1>
+            <h1 class="text-xl md:text-2xl font-bold text-primary"> Admin Panel</h1>
         </div>
 
         <!-- User Info -->

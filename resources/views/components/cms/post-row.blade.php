@@ -1,7 +1,7 @@
 @props(['post', 'showDeleteButton' => false])
 
-<div class="bg-white rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow">
-    <div class="flex flex-col space-y-3">
+<div class=" rounded-lg px-4 py-5 bg-gray-100" >
+    <div class="flex justify-between items-center space-y-3">
         <!-- Author Info -->
         <div class="flex items-center gap-3">
             <x-cms.avatar :user="$post->user" size="small" />
@@ -34,9 +34,9 @@
         </div>
 
         <!-- Actions -->
-        <div class="flex items-center gap-2 pt-2 border-t border-gray-200">
+        <div class="flex gap-2">
             <!-- View Button -->
-            <a href="{{ route('dashboard.posts.show', $post->id) }}" 
+            <a href="{{ route('dashboard.posts.show', $post->id) }}"
                class="flex items-center gap-1 px-3 py-1.5 text-sm bg-primary text-white rounded hover:bg-opacity-90 transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -47,7 +47,7 @@
 
             <!-- Delete Button (Optional) -->
             @if($showDeleteButton)
-                <form method="POST" action="{{ route('dashboard.posts.destroy', $post->id) }}" 
+                <form method="POST" action="{{ route('dashboard.posts.destroy', $post->id) }}"
                       onsubmit="return confirm('Are you sure you want to delete this post?');"
                       class="inline">
                     @csrf

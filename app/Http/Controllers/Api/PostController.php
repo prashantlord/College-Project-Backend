@@ -71,7 +71,7 @@ class PostController extends Controller
                 Storage::disk('public')->delete($post->post_image);
             }
 
-            $validated['post_image'] = $request->file('post_image')->store('post_images', 'public');
+            $validated['post_image'] = config('app.url').'/storage/'.$request->file('post_image')->store('post_images', 'public');  // ✅ fixed typo here too
         }
 
         $post->update(array_merge(['user_id' => Auth::id()], $validated));

@@ -24,7 +24,7 @@ class PostRequest extends FormRequest
         return [
             'message' => ['sometimes', 'string'],
             'category' => ['sometimes', 'string', 'max:255'],
-            'post_image' => ['sometimes', 'image', 'max:10240'],
+            'post_image' => ['sometimes', 'image', 'max:20540'],
         ];
     }
 }
