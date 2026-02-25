@@ -23,6 +23,7 @@ class PostResource extends JsonResource
             'post_image' => $this->resource->post_image,
             'like_count' => $this->resource->like_count,
             'liked_user' => UserPostResource::collection($this->resource->postInteractions),
+            'comments' => CommentResource::collection($this->resource->comments),
             'created_at' => $this->resource->created_at->format('Y M d'),
         ];
     }

@@ -29,7 +29,7 @@ class PostController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(PostRequest $request): \App\Http\Resources\PostResource
+    public function store(PostRequest $request): PostResource
     {
         $validated = $request->validated();
 
@@ -48,7 +48,7 @@ class PostController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id): \App\Http\Resources\PostResource
+    public function show(string $id): PostResource
     {
         $post = Post::query()->findOrFail($id);
 
@@ -58,7 +58,7 @@ class PostController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(PostRequest $request, string $id): \App\Http\Resources\PostResource
+    public function update(PostRequest $request, string $id): PostResource
     {
         $user = Auth::user();
 

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Cms;
 
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use App\Http\Controllers\Controller;
 use App\Models\Post;
 use Illuminate\Http\RedirectResponse;
@@ -11,11 +13,11 @@ class PostController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
+    public function show(string $id): Factory|View
     {
         $post = Post::query()->with('user')->findOrFail($id);
 
-        return view('posts.show', compact('post'));
+        return view('posts.show', ['post' => $post]);
     }
 
     /**
