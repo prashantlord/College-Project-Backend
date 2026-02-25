@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Cms;
 
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CreateUserRequest;
 use App\Models\User;
@@ -14,7 +16,7 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
+    public function index(Request $request): Factory|View
     {
         $query = User::query()->role('user');
 
@@ -30,7 +32,7 @@ class UserController extends Controller
 
         $users = $query->orderBy('created_at', 'desc')->paginate(10);
 
-        return view('users.index', compact('users'));
+        return view('users.index', ['users' => $users]);
     }
 
     /**
@@ -52,14 +54,14 @@ class UserController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
+    public function show(string $id): Factory|View
     {
         $user = User::query()->with('posts')->findOrFail($id);
 
         $postCount = $user->posts()->count();
         $imageCount = $user->posts()->whereNotNull('post_image')->count();
 
-        return view('users.show', compact('user', 'postCount', 'imageCount'));
+        return view('users.show', ['user' => $user, 'postCount' => $postCount, 'imageCount' => $imageCount]);
     }
 
     /**

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Cms;
 
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Models\User;
@@ -12,7 +14,7 @@ class DashboardController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
+    public function index(Request $request): Factory|View
     {
         $userCount = User::query()->role('user')->count();
         $postCount = Post::query()->count();
@@ -22,6 +24,6 @@ class DashboardController extends Controller
             ->limit(5)
             ->get();
 
-        return view('dashboard', compact('userCount', 'postCount', 'recentPosts'));
+        return view('dashboard', ['userCount' => $userCount, 'postCount' => $postCount, 'recentPosts' => $recentPosts]);
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Cms;
 
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CreateAdminRequest;
 use App\Models\User;
@@ -14,7 +16,7 @@ class AdminController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
+    public function index(Request $request): Factory|View
     {
         $query = User::query()->role('admin');
 
@@ -30,7 +32,7 @@ class AdminController extends Controller
 
         $admins = $query->orderBy('created_at', 'desc')->get();
 
-        return view('admins.index', compact('admins'));
+        return view('admins.index', ['admins' => $admins]);
     }
 
     /**
