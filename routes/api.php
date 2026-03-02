@@ -19,7 +19,9 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::put('/posts/interactions/{post}', [PostController::class, 'interaction']);
 
     Route::prefix('public')->group(function (): void {
-        Route::get('/posts', [PublicPostController::class, 'index']);
         Route::apiResource('/posts/comments', CommentController::class)->except(['index', 'show']);
     });
+});
+Route::prefix('public')->group(function () {
+    Route::apiResource('/posts', PublicPostController::class)->only(['index', 'show']);
 });

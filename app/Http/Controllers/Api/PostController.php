@@ -34,7 +34,7 @@ class PostController extends Controller
         $validated = $request->validated();
 
         if ($request->hasFile('post_image')) {
-            $validated['post_image'] = $this->imageUpload->upload('post_image', $request->file('post_image'));
+            $validated['post_image'] = $this->imageUpload->upload('post_images', $request->file('post_image'));
         }
 
         $post = Post::query()->create(array_merge(
@@ -50,7 +50,7 @@ class PostController extends Controller
      */
     public function show(string $id): PostResource
     {
-        $post = Post::query()->findOrFail($id);
+        $post = Post::query()->user()->findOrFail($id);
 
         return new PostResource($post);
     }

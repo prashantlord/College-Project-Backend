@@ -20,6 +20,7 @@ class CommentController extends Controller
 
         Comment::query()->create([
             'post_id' => $validated['post_id'],
+            'user_id' => Auth::id(),
             'message' => $validated['message'],
         ]);
         $post = Post::query()->find($validated['post_id']);

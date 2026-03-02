@@ -19,6 +19,7 @@ class CommentResource extends JsonResource
             'id' => $this->resource->id,
             'user' => new UserResource($this->resource->user),
             'message' => $this->resource->message,
+            'created_at' => $this->resource->created_at
         ];
     }
 }

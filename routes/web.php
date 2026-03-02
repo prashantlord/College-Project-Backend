@@ -1,11 +1,11 @@
 <?php
 
-use Illuminate\Routing\Redirector;
-use Illuminate\Http\RedirectResponse;
 use App\Http\Controllers\Cms\AdminController;
 use App\Http\Controllers\Cms\DashboardController;
 use App\Http\Controllers\Cms\PostController;
 use App\Http\Controllers\Cms\UserController;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function (): Redirector|RedirectResponse {

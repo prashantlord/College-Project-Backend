@@ -12,7 +12,7 @@ class Comment extends Model
     /**
      * Get Posts from the comment.
      */
-    public function posts(): BelongsTo
+    public function post(): BelongsTo
     {
         return $this->belongsTo(Post::class);
     }
@@ -20,7 +20,7 @@ class Comment extends Model
     /**
      * Get User from the comment.
      */
-    public function users(): belongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
