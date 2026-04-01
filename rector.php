@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
+use Rector\Set\ValueObject\SetList;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -14,11 +15,38 @@ return RectorConfig::configure()
         __DIR__.'/routes',
         __DIR__.'/tests',
     ])
-    ->withPreparedSets(
-        deadCode: true,
-        codeQuality: true,
-        typeDeclarations: true,
-        privatization: true,
-        earlyReturn: true
+    ->withSkip([
+        // Skip generated/compiled files
+        __DIR__.'/bootstrap/cache',
+    ])
+
+    // Target your actual PHP version
+    ->withPhpSets(php83: true) // Change to php82: true etc. to match your version
+
+    // Laravel-specific upgrades (pick the version matching your app)
+    ->withSets([
+        // Code quality & modernisation
+        SetList::CODE_QUALITY,
+        SetList::DEAD_CODE,
+        SetList::EARLY_RETURN,
+        SetList::TYPE_DECLARATION,
+        SetList::PRIVATIZATION,
+        SetList::STRICT_BOOLEANS,
+    ])
+
+    // Import FQCNs instead of inline backslashes
+    ->withImportNames(
+        importNames: true,
+        importDocBlockNames: true,
+        importShortClasses: false,   // keep \Exception etc. short
+        removeUnusedImports: true,
     )
-    ->withPhpSets();
+
+    // PHPStan type-aware rules (improves type inference quality)
+    ->withPreparedSets(
+        typeDeclarations: true,
+        codeQuality: true,
+        deadCode: true,
+        earlyReturn: true,
+        privatization: true,
+    );

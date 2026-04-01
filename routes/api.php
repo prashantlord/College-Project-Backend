@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Auth\LoginUserController;
 use App\Http\Controllers\Api\Auth\RegisterUserController;
+use App\Http\Controllers\Api\CommentController;
 use App\Http\Controllers\Api\PostController;
 use App\Http\Controllers\Api\PublicPostController;
 use App\Http\Controllers\Api\UserController;
@@ -18,6 +19,9 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::put('/posts/interactions/{post}', [PostController::class, 'interaction']);
 
     Route::prefix('public')->group(function (): void {
-        Route::get('/posts', [PublicPostController::class, 'index']);
+        Route::apiResource('/posts/comments', CommentController::class)->except(['index', 'show']);
     });
+});
+Route::prefix('public')->group(function () {
+    Route::apiResource('/posts', PublicPostController::class)->only(['index', 'show']);
 });

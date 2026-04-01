@@ -28,4 +28,12 @@ class PublicPostController extends Controller
 
         return PostResource::collection($posts);
     }
+
+    /**
+     * Return only single post.
+     */
+    public function show(Request $request, Post $post): PostResource
+    {
+        return new PostResource($post);
+    }
 }
